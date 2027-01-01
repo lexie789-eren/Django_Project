@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block contend %}
+
+<section class="contain_detail">
+    <article class="wrap_info">
+        <div class="left_detail">
+            <div class="main_img">
+                <img src="{{pizza.img}}" alt="">
+            </div>
+         
+
+        </div>
+        <div class="right_detail">
+            <div class="p_info">
+                <h1 class="p_title">{{pizza.name}}</h1>
+                <p class="p_text">{{pizza.description}}</p>
+                <h2 class="p_price">{{pizza.price}}</h2>
+            </div>
+
+             <hr>
+
+             <div class="p_sizes">
+                <div class="S_title">
+                    <h1>Pizza Size</h1>
+                </div>
+             <form method="POST" action="{% url 'add_to_cart' pizza.id %}">
+
+              {% csrf_token %}
+                <div class="S_options">
+                    {% for sizes in sizes %}
+                   
+                      <label class="size-card">
+
+                        <input
+                            type="radio"
+                            name="size"
+                            value="{{ sizes.id }}"
+                            data-price="{{ sizes.extra_price }}"
+                        >
+
+                        <div class="size-content">
+                            <h4>{{ sizes.name }}</h4>
+                            <p>+${{ sizes.extra_price }}</p>
+                        </div>
+
+                    </label>
+
+                {% empty %}
+                    <p>No sizes available.</p>
+                
+                    {% endfor %}
+                </div>
+
+             </div>
+
+             <div class="selection-section">
+
+            <h3>🧀 Toppings (Optional)</h3>
+
+            <div class="topping-options">
+
+                {% for topping in topping %}
+
+                    <label class="topping-card">
+
+                        <input
+                            type="checkbox"
+                            name="toppings"
+                            value="{{ topping.id }}"
+                            data-price="{{ topping.price }}"
+                        >
+
+                        <div class="topping-content">
+                            <span>{{ topping.name }}</span>
+                            <small>+${{ topping.price }}</small>
+                        </div>
+
+                    </label>
+
+                {% empty %}
+                    <p>No toppings available.</p>
+                {% endfor %}
+
+            </div>
+
+            
+             <div class="s_basket">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <h3>Quantity</h3>
+             </div>
+            <div class="s_foot">
+                <section class="s_qty">
+
+                    <div class="s_addqty">
+                        
+                        <button type="button" class="s_minus">-</button>
+                         <input
+                         name="quantity"
+                        type="number"
+                        id="quantity"
+                        value="1"
+                        min="1"
+                         >
+                        <button type="button" class="s_plus">+</button>
+                    </div>
+                </section>
+                
+              
+                    <button type="submit" class="s_addtocard">
+                        Add to card
+                    </button>
+               </form>
+
+            </div>
+        </div>
+
+
+        </div>
+
+    </article>
+</section>
+{% include "Ui/footer.html" %}
+{% endblock contend %}
+

@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pizza Shop</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+<body>
+ 
+    <section class="wrap">
+
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Pizza Shop</h1>
+                
+            </div>
+
+            <div class="center">
+                <a href="{% url "homepage" %}">Home</a>
+                <a href="">About us</a>
+                <a href="">Products</a>
+                <a href="">Contact</a>
+                {% if request.user.is_authenticated and request.user.is_staff %}
+                <a href="{% url "dashboard" %}">dashboard</a>
+                {% endif %}
+            </div>
+
+            <div class="right-op">
+                
+                <div class="notification"><i class="fa-regular fa-bell"></i></div>
+
+                <div class="notification checkout">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    {% if cart_count %}
+                    <div class="noti_alert ">
+                        <span>{{cart_count}}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% if request.user.is_authenticated %}
+                   <div class="right_btn profile"><a href="{% url 'logout' %}" class="logout">Logout</a></div>
+                {% else %}
+                  <div class="right_btn signin"><a href="{% url "regist" %}">Sign in</a></div>
+                {% endif %}
+                
+            </div>
+            
+        </nav>
+
+
+        {% block contend %}
+        {% endblock %}
+        
+    </section>
+    {% include "Ui/cart_item.html" %}
+    <div class="layout"></div>
+    <script src="{% static 'js/homepage.js' %}"></script>
+</body>
+</html>

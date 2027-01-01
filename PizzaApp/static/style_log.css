@@ -1,0 +1,144 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff3e0;
+}
+
+.wrap {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login box */
+.register-box {
+    width: 400px;
+    padding: 30px;
+    background-color: white;
+    border-top: 8px solid #d32f2f;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.register-box h2 {
+    color: #d32f2f;
+    margin-bottom: 20px;
+}
+
+.register-box label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #5d4037;
+}
+
+.register-box input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ffcc80;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.register-box input:focus {
+    border-color: #d32f2f;
+    outline: none;
+}
+
+/* Forgot password */
+.forgot {
+    display: block;
+    color: rgb(147, 147, 147);
+    font-size: 0.8rem;
+    text-align: right;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+/* Login button */
+.register-box button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background-color: #d32f2f;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.register-box button:hover {
+    background-color: #b71c1c;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0 15px;
+    color: #888;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #ccc;
+}
+
+.divider span {
+    padding: 0 10px;
+}
+
+/* Social icons */
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.twitter {
+    background-color: #1da1f2;
+}
+
+.google {
+    background-color: #dd4b39;
+}
+
+.facebook {
+    background-color: #3b5998;
+}
+
+/* Bottom text */
+.bottom-text {
+    color: #888;
+    margin: 0;
+}
+
+.bottom-text a {
+    color: #333;
+    font-weight: bold;
+    text-decoration: none;
+}

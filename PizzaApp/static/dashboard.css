@@ -1,0 +1,885 @@
+/* =========================
+   LIGHT MODE
+========================= */
+
+:root {
+    --primary: #B5121B;
+    --primary-hover: #8F0D15;
+
+    --secondary: #FFF0E6;
+
+    --background: #FFF8F2;
+    --surface: #FFFFFF;
+    --surface-2: #F5F0EB;
+
+    --text-primary: #222222;
+    --text-secondary: #777777;
+
+    --border: #E5E0DB;
+
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --danger: #DC2626;
+
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+[data-theme="dark"] {
+    --primary: #E53935;
+    --primary-hover: #FF5252;
+
+    --secondary: #2C2424;
+
+    --background: #121212;
+    --surface: #1E1E1E;
+    --surface-2: #292929;
+
+    --text-primary: #F5F5F5;
+    --text-secondary: #B0B0B0;
+
+    --border: #383838;
+
+    --success: #4ADE80;
+    --warning: #FBBF24;
+    --danger: #F87171;
+
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+body{
+    background-color: antiquewhite;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.user_name{
+    color: var(--danger);
+}
+.wrap{
+    display: flex;
+    
+    gap: 50px;
+    
+}
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;        /* full screen height */
+    background-color: var(--primary);
+    padding-top: 20px;
+}
+
+.sidebar .logo{
+    color: var(--surface);
+   margin-left: 22px;
+
+}
+
+.sidebar a{
+    display: block;
+    padding: 14px 25px;
+    color: #dddddd;
+    text-decoration: none;
+    transition: 0.5s;
+    font-size: 1rem;
+   
+}
+.sidebar a:hover{
+    background-color: antiquewhite;
+    color: black;
+   
+
+}
+
+.nav{
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .btt{
+     position: absolute;
+    bottom: 10%;
+    width: 100%;
+}
+.main{
+    width: 60%;
+    margin-left: 250px;
+}
+
+.add-btn{
+    padding: 10px 20px;
+    background-color: var(--success);
+    text-decoration: none;
+    border-radius: 5px;
+    color: white;
+    box-shadow: var(--shadow);
+    float: right;
+}
+.topbar{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.topbar h3,span{
+    font-size: 2rem;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse; 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+
+}
+table th{
+    text-align: left;
+    padding: 12px 15px;
+    background-color: var(--primary);
+    color: var(--surface);
+
+}
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;                  /* space between Edit and Delete */
+}
+
+.edit-btn,
+.delete-btn,
+.view-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;   /* buttons ignore the page font unless you set it */
+    line-height: 1.2;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background-color: #3b82f6;
+}
+
+.edit-btn:hover {
+    background-color: #2563eb;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+.view-btn {
+    background-color: var(--warning);
+}
+
+.view-btn:hover {
+    background-color: rgb(186, 122, 2);
+}
+
+.inline-form {
+    margin: 0;                 /* removes the default form spacing */
+}
+.form-card {
+    background-color: var(--surface);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    max-width: 640px;
+    overflow: hidden;
+    margin: auto;
+}
+
+.form-card-head {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-card-head h2 {
+    margin: 0 0 5px 0;
+    font-size: 22px;
+}
+
+.form-card-head p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.order-form {
+    padding: 25px;
+}
+
+/* fields side by side, two per row */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.form-grid p {
+    margin: 0 0 18px 0;
+}
+
+.order-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+.order-form input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #16a34a; 
+    float: left;/* same green as your Save button */
+}
+.order-form select,
+.order-form input 
+{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.order-form select:focus,
+.order-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* buttons in one row at the bottom right */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.save-btn {
+    padding: 10px 24px;
+    background-color: var(--success);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    opacity: 0.9;
+}
+
+.cancel-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.cancel-link:hover {
+    color: var(--primary);
+}
+
+/* ---------- Order detail page ---------- */
+.back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.detail-head {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-head h1 {
+    font-size: 24px;
+}
+
+.available{
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 15px;          /* overrides your "span { font-size: 2rem }" rule */
+    text-transform: capitalize;
+   color: rgb(255, 255, 255);
+}
+
+.available.True{
+    background-color: #018a33;
+}
+.available.False{
+    background-color: #f80404;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;          /* overrides your "span { font-size: 2rem }" rule */
+    text-transform: capitalize;
+}
+
+.badge.new       { background-color: #fef3c7; color: #92400e; }
+.badge.preparing { background-color: #dbeafe; color: #1e40af; }
+.badge.delivered { background-color: #dcfce7; color: #166534; }
+.badge.cart { background-color: #fbb8e6; color: #a503a8; }
+
+table {
+    background-color: var(--surface);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.order-total {
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0 25px 0;
+}
+
+.add-box {
+    background-color: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    max-width: 420px;
+}
+
+.add-box h3 {
+    margin-bottom: 15px;
+}
+/* ==============================
+   ADD PIZZA FORM
+============================== */
+
+.form-card {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* HEADER */
+
+.form-card-head {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.form-card-head h2 {
+    font-size: 26px;
+    color: #292320;
+    margin-bottom: 8px;
+}
+
+.form-card-head p {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   FORM SECTIONS
+============================== */
+
+.form-grid {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #faf7f4;
+    border: 1px solid #eee5df;
+    border-radius: 12px;
+}
+
+.form-grid h3 {
+    font-size: 18px;
+    color: #5C2E1E;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8ddd6;
+}
+
+
+/* ==============================
+   PIZZA INFORMATION
+============================== */
+
+.form-grid p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-grid p label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-grid input:not([type="checkbox"]),
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+    border-color: #E84E0F;
+    box-shadow: 0 0 0 3px rgba(232, 78, 15, 0.1);
+}
+
+.form-grid textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* ==============================
+   SIZE AND TOPPING ROWS
+============================== */
+
+.option-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+}
+
+.option-row input:not([type="checkbox"]) {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+.option-row input:focus {
+    border-color: #E84E0F;
+}
+
+.option-row label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+}
+
+.option-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #E84E0F;
+    cursor: pointer;
+}
+
+
+/* REMOVE BUTTON */
+
+.remove-btn {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #fff0ed;
+    color: #dc3545;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+
+/* ADD BUTTON */
+
+#add-size,
+#add-topping {
+    padding: 11px 16px;
+    border: 1px dashed #E84E0F;
+    border-radius: 8px;
+    background: #fff7f3;
+    color: #E84E0F;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#add-size:hover,
+#add-topping:hover {
+    background: #E84E0F;
+    color: #fff;
+}
+
+
+/* ==============================
+   FORM ERRORS
+============================== */
+
+.form-grid .errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    list-style: none;
+    margin: 5px 0;
+}
+
+.option-row .errorlist {
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================
+   FORM ACTIONS
+============================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.cancel-link {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #eeeeee;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.cancel-link:hover {
+    background: #ddd;
+}
+
+.save-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #E84E0F;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-btn:hover {
+    background: #c93d08;
+}
+
+.pizza_option{
+    display: flex;
+    width: 100%;
+    gap: 50px;
+
+}
+
+
+/* ==============================
+   ORDER_DETAIL STYLE
+============================== */
+
+/* ===== Add Pizza Form ===== */
+
+.pizza-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 600px;
+    padding: 25px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Form labels */
+.pizza-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #33221B;
+}
+
+/* Input and select */
+.pizza-form input:not([type="checkbox"]),
+.pizza-form select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Focus */
+.pizza-form input:focus,
+.pizza-form select:focus {
+    border-color: #E84E0F;
+    box-shadow: 0 0 0 3px rgba(232, 78, 15, 0.1);
+}
+
+/* Size section */
+.pizza-form #id_size {
+    cursor: pointer;
+}
+
+/* Topping options */
+.pizza-form .topping-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 6px 0;
+    background: #FAF7F4;
+    border: 1px solid #eee;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pizza-form .topping-option:hover {
+    border-color: #E84E0F;
+    background: #fff7f2;
+}
+
+.pizza-form .topping-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #E84E0F;
+    cursor: pointer;
+}
+
+/* Add button */
+.pizza-form .add-btn {
+    padding: 12px;
+    background: #E84E0F;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pizza-form .add-btn:hover {
+    background: #c9400b;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .form-card {
+        padding: 18px;
+        margin: 15px auto;
+    }
+
+    .form-grid {
+        padding: 18px;
+    }
+
+    .option-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .option-row label {
+        grid-column: 1 / 2;
+    }
+
+    .remove-btn {
+        grid-column: 2 / 3;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions a,
+    .form-actions button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* ---------- Dashboard home ---------- */
+
+/* the 4 cards: grid with 4 equal columns */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card {
+    background-color: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    border-top: 4px solid var(--primary);
+}
+
+.card p {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.card b {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.card-new       { border-top-color: var(--warning); }
+.card-total     { border-top-color: #3b82f6; }
+.card-revenue   { border-top-color: var(--success); }
+.card-customers { border-top-color: var(--primary); }
+
+/* table on the left, side column on the right */
+.row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    align-items: start;
+}
+
+/* the side column: one column, so the two panels stack */
+.side {
+    display: grid;
+    gap: 12px;
+}
+
+.panel {
+    background-color: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+}
+
+.panel h4 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+}
+
+.panel span{
+    font-size: 1.2rem;
+}
+/* orders by status */
+.status-line {
+    display: flex;
+    justify-content: space-between;
+   
+    margin-bottom: 4px;
+}
+.status-line span{
+    font-size: 1rem;
+}
+
+.bar {
+    height: 8px;
+    background-color: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.fill-new       { background-color: var(--warning); }
+.fill-preparing { background-color: #3b82f6; }
+.fill-delivered { background-color: var(--success); }
+
+
+/* best sellers */
+.seller-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.seller-line:last-child {
+    border-bottom: none;
+}
+
+/* small screens: stack everything */
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+}

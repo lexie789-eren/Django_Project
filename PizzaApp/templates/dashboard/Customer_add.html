@@ -1,0 +1,27 @@
+{% extends "dashboard/dashboard.html" %}
+
+{% block title %}Order{% endblock %}
+
+{% block contend %}
+
+<div class="form-card">
+    <div class="form-card-head">
+        <h2>{{ heading|default:"Order" }}</h2>
+        <p>Choose the customer and the order status.</p>
+    </div>
+
+    <form action="" method="POST" class="order-form">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            {{ form.as_p }}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'dash_customer' %}" class="cancel-link">Cancel</a>
+            <button type="submit" class="save-btn">Save</button>
+        </div>
+    </form>
+</div>
+
+{% endblock contend %}

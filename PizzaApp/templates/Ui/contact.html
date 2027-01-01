@@ -1,0 +1,54 @@
+<section class="contact">
+    <div class="head_contact">
+        <h1>Contact</h1>
+        <p>Have a question or want to order? Send us a message.</p>
+    </div>
+
+    <div class="wrap_contact">
+        <div class="left_contact">
+            <div class="email">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h1>Email</h1>
+                    <span>lexiepizza@gmail.com</span>
+                </div>
+            </div>
+            <div class="phone">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h1>Tel</h1>
+                    <span>0977984380 / 0975351191</span>
+                </div>
+            </div>
+            <div class="base">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h1>Based in</h1>
+                    <span>Phnom Penh / Toul Kork</span>
+                </div>
+            </div>
+            <div class="social">
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-telegram"></i></a>
+            </div>
+        </div>
+
+        <div class="right_contact">
+            <form method="post" action="">
+                {% csrf_token %}
+
+                {{ form.name }}
+                {{ form.name.errors }}
+
+                {{ form.email }}
+                {{ form.email.errors }}
+
+                {{ form.message }}
+                {{ form.message.errors }}
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>

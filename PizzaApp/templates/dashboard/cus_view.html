@@ -1,0 +1,63 @@
+{% extends "dashboard/dashboard.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block contend %}
+
+
+{% if customer %}
+    <a href="{% url 'dash_customer' %}" class="back-link">&larr; Back to customers</a>
+    <h1>{{ customer.cusname }}'s orders ({{ total_order }})</h1>
+    <p>Phone: {{ customer.phone }} | Address: {{ customer.address }}</p>
+{% else %}
+    <a href="{% url 'order_add' %}" class="add-btn">+ Add Order</a>
+    <h1>Order table ({{ total_order }})</h1>
+{% endif %}
+
+<table>
+    <tr>
+        <th>Customer</th>
+        <th>Date</th>
+        <th>Pizza</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.customer.cusname }}</td>
+        <td>{{ order.date }}</td>
+        <td>
+            {% for item in order.items.all %}
+                {{ item.quantity }} x {{ item.pizza.name }}<br>
+            {% empty %}
+                No items yet
+            {% endfor %}
+        </td>
+        <td>{{ order.quantity }}</td>
+        <td>${{ order.total }}</td>
+        <td><span class="badge {{ order.status }}">{{ order.status }}</span></td>
+        <td>
+            <div class="actions">
+                <a href="{% url 'dash_view' order.id %}" class="view-btn">View</a>
+                <a href="{% url 'dash_edit' order.id %}" class="edit-btn">Edit</a>
+
+                <form method="POST" action="{% url 'order_dlt' order.id %}"
+                      class="inline-form"
+                      onsubmit="return confirm('Delete this order?');">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No orders yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

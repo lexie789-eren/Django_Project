@@ -1,0 +1,157 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff7ed;
+}
+
+/* Main container */
+.wrap {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+
+.register-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Registration box */
+.register-box {
+    width: 100%;
+    max-width: 600px;
+    padding: 25px 30px;
+    background: white;
+    border-top: 6px solid #d32f2f;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+/* Header */
+.register-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.pizza-icon {
+    font-size: 35px;
+}
+
+.register-header h2 {
+    color: #d32f2f;
+    margin: 5px 0;
+}
+
+.register-header p {
+    color: #888;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* Two-column form */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 15px;
+}
+
+.form-group {
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #5d4037;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1);
+}
+
+/* Address takes full row */
+.full-width {
+    grid-column: span 2;
+}
+
+/* Error messages */
+.errorlist {
+    list-style: none;
+    padding: 5px 8px;
+    margin: 5px 0 0;
+    background: #ffebee;
+    color: #c62828;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* Register button */
+.register-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-box button:hover {
+    background: #b71c1c;
+}
+
+/* Login link */
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #888;
+}
+
+.login-link a {
+    color: #d32f2f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile responsive */
+@media (max-width: 500px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .register-box {
+        padding: 22px 18px;
+    }
+}

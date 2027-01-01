@@ -1,0 +1,133 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static "dashboard.css" %}">
+</head>
+<body>
+    <div class="wrap">
+        <div class="sidebar">
+            <h1 class="logo">Pizza Shop</h1>
+
+            <div class="nav">
+                <a href="{% url "dashboard" %}">Dashboard</a>
+                <a href="{% url "dash_orders" %}">Orders</a>
+                <a href="{% url "dash_pizza" %}">Pizza</a>
+                <a href="{% url "dash_category" %}">Categories</a>
+                <a href="{% url "dash_customer" %}">Customer</a>
+                <a href="{% url "dash_contact" %}">Contact</a>
+            </div>
+            <div class="btt">
+                <a href="{% url 'homepage' %}" class="view-site">🌐 View Website</a>
+
+                <a href="{% url 'logout' %}" class="logout">Logout</a>
+            </div>
+        </div>
+
+        <div class="main">
+              <div class="topbar">
+            <h3>{% block title %}Dashboard{% endblock %}</h3>
+            <span>Hello, <span class="user_name">{{ request.user.username }}</span></span>
+        </div>
+
+        <div class="content">
+            {% block contend %}
+
+            <h1>Home Page</h1>
+
+
+<div class="cards">
+    <div class="card card-new">
+        <p>New orders</p>
+        <b>{{ new_orders }}</b>
+    </div>
+    <div class="card card-total">
+        <p>Total orders</p>
+        <b>{{ total_orders }}</b>
+    </div>
+    <div class="card card-revenue">
+        <p>Revenue</p>
+        <b>${{ revenue }}</b>
+    </div>
+    <div class="card card-customers">
+        <p>Customers</p>
+        <b>{{ total_customers }}</b>
+    </div>
+</div>
+
+<div class="row">
+
+    <div class="panel">
+        <h4>Latest orders</h4>
+        <table>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for order in latest_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer.cusname }}</td>
+                <td>${{ order.total }}</td>
+                <td><span class="badge {{ order.status }}">{{ order.status }}</span></td>
+                <td><a href="{% url 'dash_view' order.id %}" class="view-btn">View</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="side">
+
+        <div class="panel">
+            <h4>Orders by status</h4>
+
+            <div class="status-line">
+                <span>New</span><span>{{ new_orders }}</span>
+            </div>
+            <div class="bar"><i class="fill-new" style="width: {{ new_percent }}%"></i></div>
+
+            <div class="status-line">
+                <span>Preparing</span><span>{{ preparing_orders }}</span>
+            </div>
+            <div class="bar"><i class="fill-preparing" style="width: {{ preparing_percent }}%"></i></div>
+
+            <div class="status-line">
+                <span>Delivered</span><span>{{ delivered_orders }}</span>
+            </div>
+            <div class="bar"><i class="fill-delivered" style="width: {{ delivered_percent }}%"></i></div>
+        </div>
+
+        <div class="panel">
+            <h4>Best sellers</h4>
+            {% for pizza in best_sellers %}
+            <div class="seller-line">
+                <span>{{ pizza.name }}</span>
+                <span>{{ pizza.sold }} sold</span>
+            </div>
+            {% empty %}
+            <p>No sales yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+
+            {% endblock %}
+        </div>
+        </div>
+    </div>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

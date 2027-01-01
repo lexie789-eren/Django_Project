@@ -1,0 +1,180 @@
+{% extends "dashboard/dashboard.html" %}
+
+{% block title %}Pizza{% endblock %}
+
+{% block contend %}
+
+<div class="form-card">
+
+    <div class="form-card-head">
+        <h2>{{ heading|default:"Add Pizza" }}</h2>
+        <p>Add Any Pizza You Want.</p>
+    </div>
+
+    <form action="" method="POST" class="order-form">
+
+        {% csrf_token %}
+
+        <!-- PIZZA INFORMATION -->
+        <div class="form-grid">
+
+            <h3>Pizza Information</h3>
+
+            {{ pizza_form.as_p }}
+
+        </div>
+
+
+        <!-- PIZZA SIZES -->
+        <div class="form-grid">
+
+            <h3>Pizza Sizes</h3>
+
+            {{ size_formset.management_form }}
+
+            <div id="size-container">
+
+                {% for form in size_formset %}
+
+                    <div class="option-row">
+                        {{ form.id }}
+                        {{ form.name }}
+                        {{ form.extra_price }}
+
+                        <label>
+                            Available {{ form.available }}
+                        </label>
+
+                        <span hidden>
+                            {{ form.DELETE }}
+                        </span>
+
+                        {{ form.errors }}
+
+                        <button type="button" class="remove-btn">
+                            Remove
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="button" id="add-size">
+                + Add Size
+            </button>
+
+            <template id="empty-size-form">
+
+                <div class="option-row">
+ 
+                    {{ size_formset.empty_form.name }}
+                    {{ size_formset.empty_form.extra_price }}
+
+                    <label>
+                        Available {{ size_formset.empty_form.available }}
+                    </label>
+
+                    <span hidden>
+                        {{ size_formset.empty_form.DELETE }}
+                    </span>
+
+                    <button type="button" class="remove-btn">
+                        Remove
+                    </button>
+
+                </div>
+
+            </template>
+
+        </div>
+
+
+        <!-- PIZZA TOPPINGS -->
+        <div class="form-grid">
+
+            <h3>Pizza Toppings</h3>
+
+            {{ topping_formset.management_form }}
+
+            <div id="topping-container">
+
+                {% for form in topping_formset %}
+
+                    <div class="option-row">
+                        {{ form.id }}
+                        {{ form.name }}
+                        {{ form.price }}
+
+                        <label>
+                            Available {{ form.available }}
+                        </label>
+
+                        <span hidden>
+                            {{ form.DELETE }}
+                        </span>
+
+                        {{ form.errors }}
+
+                        <button type="button" class="remove-btn">
+                            Remove
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="button" id="add-topping">
+                + Add Topping
+            </button>
+
+            <template id="empty-topping-form">
+
+                <div class="option-row">
+
+                    {{ topping_formset.empty_form.name }}
+                    {{ topping_formset.empty_form.price }}
+
+                    <label>
+                        Available {{ topping_formset.empty_form.available }}
+                    </label>
+
+                    <span hidden>
+                        {{ topping_formset.empty_form.DELETE }}
+                    </span>
+
+                    <button type="button" class="remove-btn">
+                        Remove
+                    </button>
+
+                </div>
+
+            </template>
+
+        </div>
+
+
+        <!-- FORM ACTIONS -->
+        <div class="form-actions">
+
+            <a href="{% url 'dash_pizza' %}" class="cancel-link">
+                Cancel
+            </a>
+
+            <button type="submit" class="save-btn">
+                Save Pizza
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% load static %}
+<script src="{% static 'js/pizza_form.js' %}"></script>
+
+{% endblock contend %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block contend %}
+
+{% if messages %}
+<div class="message">
+    {% for message in messages %}
+       <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+       </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<section class="top">
+    <div class="left">
+        <h3>Hello, {{request.user.username}}</h3>
+        <span>Baked fresh everyday</span>
+        <h1>Hot <span class="spanword">Pizza</span>, Fast Delivery</h1>
+        <p>Discover the taste of happiness with every delicious bite. Freshly baked pizzas, rich melted cheese, 
+            crispy crusts, and irresistible flavors come together to make every moment truly special. Your perfect pizza awaits!</p>
+        <div class="btn">
+            <a href="" class="top-btn order">Order Now</a>
+            <a href="" class="top-btn view">View Menu</a>
+        </div>
+    </div>
+    <div class="right">
+        <img src="https://png.pngtree.com/png-clipart/20230502/original/pngtree-hot-cheesy-pizza-isolated-on-transparent-background-png-image_9133350.png" alt="">
+
+    </div>
+</section>
+
+
+<section class="promote">
+    <h1 class="ptitle">Eat Like A <span class="spanword">Family</span></h1>
+    <div class="post box1">
+        <img src="https://static.vecteezy.com/system/resources/previews/036/498/100/original/ai-generated-3d-cartoon-character-a-male-chef-holding-a-pizza-isolated-on-transparent-background-png.png" alt="">
+        <h3>We <span class="spanword">Deliver</span></h3>
+        <p>Lorem ipsum dolor sit amet.</p>
+    </div>
+    <div class="post box2">
+        <img src="https://static.vecteezy.com/system/resources/previews/035/546/167/original/ai-generated-3d-cartoon-happy-delivery-man-character-png.png" alt="">
+        <h3>We <span class="spanword">Deliver</span></h3>
+        <p>Lorem ipsum dolor sit amet.</p>
+
+    </div>
+    <div class="post box3">
+        <img src="https://mickeysbrands.com/wp-content/uploads/revslider/MICKEYS/B2C-Home-Slide-02-Merged-Shadows-2_0001s_0011_Kid-4.png" alt="">
+        <h3>We <span class="spanword">Deliver</span></h3>
+        <p>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+</section>
+
+<div class="food_head">
+<h1 class="titlefood">Foods & Drinks</h1>
+<a href="">View all</a>
+</div>
+<div class="wrap_card">
+    <div class="container-card">
+        {% for product in pizza %}
+        {% if product.available == True %}
+        <div class="food_wrap">
+            <div class="product pro{{product.id}}">
+                <img src="{{product.img}}" alt="">
+                <div class="info">
+                    <h1>{{product.name}}</h1>
+                    <p>{{product.description}}</p>
+                </div>
+                <div class="foot">
+                    <span class="price">${{product.price}}</span>
+                    <button><a href="{% url "product_detail" product.id %}">Add to cart</a></button>
+                </div>
+            </div>
+            
+            
+        </div>
+        {% endif %}
+        {% endfor %}
+
+         {% for product in pizza %}
+        {% if product.available == True %}
+        <div class="food_wrap">
+            <div class="product pro{{product.id}}">
+                <img src="{{product.img}}" alt="">
+                <div class="info">
+                    <h1>{{product.name}}</h1>
+                    <p>{{product.description}}</p>
+                </div>
+                <div class="foot">
+                    <span class="price">{{product.price}}</span>
+                    <button><a href="{% url "product_detail" product.id %}">Add to cart</a></button>
+                </div>
+            </div>
+            
+            
+        </div>
+        {% endif %}
+        {% endfor %}
+       
+          
+       
+    </div>
+</div>
+
+{% include "Ui/advertise.html" %}
+
+{% include "Ui/contact.html" %}
+
+{% include "Ui/footer.html" %}
+{% endblock contend %}

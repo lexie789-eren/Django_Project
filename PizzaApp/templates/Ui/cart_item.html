@@ -1,0 +1,55 @@
+
+<div class="open_card">
+
+    <div class="b_head">
+        <h2>Your Order</h2>
+        <div class="cross">✕</div>
+    </div>
+
+    <div class="b_list">
+        {% for item in cart %}
+        <div class="b_card">
+            
+            <div class="b_info">
+                <div class="b_img">
+
+                    <img src="{{ item.pizza.img }}" alt="">
+                </div>
+                <div class="b_text">
+
+                    <h3>{{ item.pizza.name }}</h3>
+                    <p>Size: {{ item.size.name|default:"-" }}</p>
+                    <p>Toppings:
+                        {% for t in item.toppings.all %}{{ t.name }} {% empty %}None{% endfor %}
+                    </p>
+                    <p>{{ item.quantity }} x ${{ item.price }}</p>
+                    <strong>${{ item.line_total }}</strong>
+                </div>
+            </div>
+
+            <div class="b_side">
+                <form method="POST" action="{% url 'remove_from_cart' item.id %}">
+                {% csrf_token %}
+                <button type="submit" class="b_remove">Remove</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p class="b_empty">🍕 Your basket is empty.</p>
+        {% endfor %}
+    </div>
+
+    {% if cart %}
+    <div class="b_foot">
+        <div class="b_total">
+            <span>Total</span>
+            <span>${{ cart.0.order.total }}</span>
+        </div>
+        
+       <a href="{% url 'checkout' %}" class="b_checkout">
+        Checkout
+       </a>
+    </div>
+    {% endif %}
+
+</div>

@@ -1,0 +1,120 @@
+{% extends "dashboard/dashboard.html" %}
+
+{% block title %}Pizza{% endblock %}
+
+{% block contend %}
+<a href="{% url 'pizza_add' %}" class="add-btn">Add Pizza</a>
+<h1>Pizza table</h1>
+
+<table>
+    <tr>
+        <th>id</th>
+        <th>Category</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for piz in pizza %}
+    <tr>
+
+        <td>{{piz.id}}</td>
+        <td>{{piz.category}}</td>
+        <td>{{piz.name}}</td>
+        <td>{{piz.description}}</td>
+        <td>{{piz.price}}</td>
+        
+        <td><span class="available {{ piz.available }}">{% if piz.available == True %}
+            Available
+            {% else %}
+            Unavailable
+            {% endif %}
+        </span></td>
+        <td>
+          <div class="actions">
+            <a href="{% url "pizza_edit" piz.id%}" class="edit-btn">Edit</a>
+
+            <form action="{% url "pizza_dlt" piz.id %}" method="POST" class="inline_form" onsubmit=" return confirm('Are you sure to delete this pizza')">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn">Delete</button>
+
+            </form>
+
+       
+          </div>
+        </td>
+    </tr>
+
+    {% endfor %}
+    
+</table>
+
+<div class="pizza_option">
+    <div class="tbl_sizes">
+<h2>Pizza Topping</h2>
+<table>
+    <tr>
+        <th>id</th>
+        <th>Pizza</th>
+        <th>Name</th>
+        <th>extra_price</th>
+        <th>Available</th>
+        
+    </tr>
+    {% for top in topping %}
+    <tr>
+
+        <td>{{top.id}}</td>
+        <td>{{top.pizza.name}}</td>
+        <td>{{top.name}}</td>
+        <td>{{top.price}}</td>
+        
+        <td><span class="available {{ top.available }}">{% if top.available == True %}
+            Available
+            {% else %}
+            Unavailable
+            {% endif %}
+        </span></td>
+    </tr>
+
+    {% endfor %}
+    
+</table>
+   </div>
+
+    <div class="tbl_topping">
+<h2>Pizza Size</h2>
+<table>
+    <tr>
+        <th>id</th>
+        <th>Pizza</th>
+        <th>Name</th>
+        <th>ExtraPrice</th>
+        <th>Available</th>
+        
+    </tr>
+    {% for size in sizes %}
+    <tr>
+
+        <td>{{size.id}}</td>
+        <td>{{size.pizza.name}}</td>
+        <td>{{size.name}}</td>
+        <td>{{size.extra_price}}</td>
+        
+        <td><span class="available {{ size.available }}">{% if size.available == True %}
+            Available
+            {% else %}
+            Unavailable
+            {% endif %}
+        </span></td>
+       
+    </tr>
+
+    {% endfor %}
+    
+</table>
+   </div>
+</div>
+
+{% endblock contend %}

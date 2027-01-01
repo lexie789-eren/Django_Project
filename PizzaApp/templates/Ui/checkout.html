@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block contend %}
+
+<link rel="stylesheet" href="{% static 'checkout.css' %}">
+
+<section class="checkout_page">
+
+    <div class="checkout_header">
+        <h1>Checkout</h1>
+        <p>Almost there! Review your order before confirming.</p>
+    </div>
+
+    <div class="checkout_container">
+
+        <!-- LEFT SIDE -->
+        <div class="checkout_left">
+
+            <!-- CUSTOMER INFORMATION -->
+            <div class="checkout_card">
+
+                <div class="card_heading">
+                    <h2>Delivery Information</h2>
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div class="customer_info">
+
+                    <div class="info_group">
+                        <label>Full Name</label>
+                        <p>{{ customer.cusname }}</p>
+                    </div>
+
+                    <div class="info_group">
+                        <label>Phone Number</label>
+                        <p>{{ customer.phone }}</p>
+                    </div>
+
+                    <div class="info_group">
+                        <label>Delivery Address</label>
+                        <p>{{ customer.address }}</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER ITEMS -->
+            <div class="checkout_card">
+
+                <div class="card_heading">
+                    <h2>Your Order</h2>
+                    <span>{{ cart|length }} Items</span>
+                </div>
+
+                <div class="checkout_items">
+
+                    {% for item in cart %}
+
+                    <div class="checkout_item">
+
+                        <div class="item_image">
+                            <img src="{{ item.pizza.img }}" alt="{{ item.pizza.name }}">
+                        </div>
+
+                        <div class="item_details">
+
+                            <h3>{{ item.pizza.name }}</h3>
+
+                            <p>
+                                Size:
+                                {{ item.size.name|default:"No size" }}
+                            </p>
+
+                            <p>
+                                Toppings:
+                                {% for topping in item.toppings.all %}
+                                    {{ topping.name }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    None
+                                {% endfor %}
+                            </p>
+
+                            <p class="item_quantity">
+                                Quantity: {{ item.quantity }}
+                            </p>
+
+                        </div>
+
+                        <div class="item_price">
+                            <strong>${{ item.line_total }}</strong>
+                            <small>${{ item.price }} each</small>
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <p>Your order is empty.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="checkout_right">
+
+            <div class="summary_card">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary_row">
+                    <span>Subtotal</span>
+                    <span>${{ total }}</span>
+                </div>
+
+                <div class="summary_row">
+                    <span>Delivery Fee</span>
+                    <span>Free</span>
+                </div>
+
+                <div class="summary_divider"></div>
+
+                <div class="summary_total">
+                    <span>Total</span>
+                    <strong>${{ total }}</strong>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="confirm_btn">
+                        Confirm Order
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <a href="{% url 'homepage' %}" class="back_btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Continue Shopping
+                </a>
+
+                <div class="secure_note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Your order information is secure.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
